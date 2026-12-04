@@ -1,0 +1,20 @@
+image: localhost:5000/aimage:latest
+cpus: 4
+memory: "4G"
+
+mounts:
+  # OpenCode baseline policy, host-owned, mounted read-only
+  - "${OC_OPENCODE_CONFIG}:/root/.config/opencode/opencode.json:ro"
+
+env:
+  AWS_REGION: eu-west-1
+
+# network:
+#  allow:
+#    - bedrock-runtime.eu-west-1.amazonaws.com
+#    - models.dev         # OpenCode's model catalog
+#    - registry.npmjs.org # only needed for installs/updates
+# # If we ever allow bedrock
+# secrets:
+#   AWS_BEARER_TOKEN_BEDROCK:
+#     allow: ["bedrock-runtime.eu-west-1.amazonaws.com"]   # value read from host env at sandbox start

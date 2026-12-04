@@ -1,0 +1,132 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "provider": {
+        "amazon-bedrock": {
+            "options": {
+                "profile": "bedrock",
+                "region": "eu-west-1",
+                "cross_region": "false"
+            }
+        }
+    },
+    "default_agent": "plan",
+    "share": "disabled",
+    "autoupdate": false,
+    "permissions": [
+        {
+            "action": "shell",
+            "resource": "*",
+            "effect": "ask"
+        },
+        {
+            "action": "shell",
+            "resource": "git status*",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git diff*",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git push*",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "*",
+            "effect": "allow"
+        },
+        {
+            "action": "read",
+            "resource": "*.env",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "*.env.*",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "*.env.example",
+            "effect": "allow"
+        },
+        {
+            "action": "read",
+            "resource": "*.key",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "*.pem",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "**/.ssh/**",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "**/.gnupg/**",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "**/.aws/**",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "**/.kube/**",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "**/secrets/**",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": ".git/config",
+            "effect": "deny"
+        },
+        {
+            "action": "edit",
+            "resource": "*.env",
+            "effect": "deny"
+        },
+        {
+            "action": "edit",
+            "resource": "*.pem",
+            "effect": "deny"
+        },
+        {
+            "action": "edit",
+            "resource": "*.key",
+            "effect": "deny"
+        },
+        {
+            "action": "edit",
+            "resource": "*secret*",
+            "effect": "deny"
+        },
+        {
+            "action": "edit",
+            "resource": "opencode.json*",
+            "effect": "ask"
+        },
+        {
+            "action": "external_directory",
+            "resource": "*",
+            "effect": "deny"
+        },
+        {
+            "action": "shell",
+            "resource": "rm *",
+            "effect": "deny"
+        }
+    ]
+}
