@@ -35,8 +35,8 @@ oc() {
       --name $ocimage && \
     # Change ownership disk
     echo "created sandbox" && \
-    msb exec -u root oc-lfn-bergermeer -- chown -R 1001:1001 /var/lib/pixi && \
-    msb exec -u root oc-lfn-bergermeer -- chown -R 1001:1001 /home/aiuser/.local && \
+    msb exec -u root $ocimage -- chown -R 1001:1001 /var/lib/pixi && \
+    msb exec -u root $ocimage -- chown -R 1001:1001 /home/aiuser/.local && \
     echo "changed permissions at /var/lib/pixi"
     # run local entrypoint
     if [[ -z .dev ]]; then
